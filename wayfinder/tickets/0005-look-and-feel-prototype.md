@@ -1,6 +1,6 @@
 ---
 type: prototype
-status: open
+status: closed
 blocked-by:
 ---
 
@@ -12,4 +12,4 @@ What should the app look and sound like for a 2yo and a 4yo? Build a cheap visua
 
 ## Resolution
 
-(pending)
+Direction chosen (bright, round, flat; big touch targets ≥72pt; emoji-first so no asset pipeline is needed for v1): warm pastel backgrounds per screen, huge rounded buttons, 🐻 companion, sticker album grid. Verified in the iPad simulator (`findings/sim-gate.png` shows the parent gate). Kids' reaction session still pending — the style is parameterized by color/emoji constants so it can be swapped after showing it to the kids.

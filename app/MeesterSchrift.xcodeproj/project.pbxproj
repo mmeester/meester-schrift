@@ -1,0 +1,291 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		8192F32B2676D2C38C97534F /* MeesterSchriftApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0B0828124529A2D22D099E3 /* MeesterSchriftApp.swift */; };
+		7AA2755188057BC5FA1ACFA8 /* AppStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED7F1872795A76ECE75EECCB /* AppStore.swift */; };
+		74A48B1BCE805CE7278FAE21 /* StrokeData.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3C8DC84EBABABE2969BCB72 /* StrokeData.swift */; };
+		0B4498D6672C857ED85E0C74 /* Words.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA61565A9EF3681BA1612A1C /* Words.swift */; };
+		4CB6B02F4A8FFE3840AEECC5 /* TracingEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 759908BCE133BC804DDA3FB1 /* TracingEngine.swift */; };
+		43E46DC340CD9542546626E7 /* SpeechService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01E772891810B0F4D18E9172 /* SpeechService.swift */; };
+		F837561A2B70E407E1EB07DB /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C077E87A947D5DDDBDDC9A72 /* RootView.swift */; };
+		5284785E8E36B7D4F5F70933 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95A19809379ACCFB8060C4A1 /* OnboardingView.swift */; };
+		87FBD8310D2EEF7C2A268661 /* ParentGateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94C04AA2AEE0C099D8C5E799 /* ParentGateView.swift */; };
+		D8E3B8DD4AAA80300B8F234B /* ProfilePickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B517F1B6F7B9B2C604052086 /* ProfilePickerView.swift */; };
+		BF4257C8970AE8F175ACD683 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88A794DFE85E736B624729D4 /* HomeView.swift */; };
+		A79104FA6592F2A64DC5032E /* TraceExerciseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBDE713E9FB611739E168103 /* TraceExerciseView.swift */; };
+		08DFAD5CCB7EDFA70228D636 /* LetterCanvasView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25EC507BEE1604CCEDF112C7 /* LetterCanvasView.swift */; };
+		75B5EFBEDB75555261378815 /* CompanionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62749EFED88981DFA9E760E3 /* CompanionView.swift */; };
+		27646B10EA7A72970A217AAC /* StickerAlbumView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EE4CD58936CC5C42510ACC6 /* StickerAlbumView.swift */; };
+		6DCC02941A5BC2738A46D90B /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABE597B046599B4546D34412 /* SettingsView.swift */; };
+		59C6C31A56D35B51526698A3 /* Letters.json in Resources */ = {isa = PBXBuildFile; fileRef = 23CA56DCA0034AF67A253BAC /* Letters.json */; };
+		BCDEA934D2501353B4C4CE9F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CFDBAC21689581B04CB7ABB5 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		121213C2942963C94B252ABE /* MeesterSchrift.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MeesterSchrift.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B0B0828124529A2D22D099E3 /* MeesterSchriftApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeesterSchriftApp.swift"; sourceTree = "<group>"; };
+		ED7F1872795A76ECE75EECCB /* AppStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Models/AppStore.swift"; sourceTree = "<group>"; };
+		D3C8DC84EBABABE2969BCB72 /* StrokeData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Data/StrokeData.swift"; sourceTree = "<group>"; };
+		BA61565A9EF3681BA1612A1C /* Words.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Data/Words.swift"; sourceTree = "<group>"; };
+		759908BCE133BC804DDA3FB1 /* TracingEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Tracing/TracingEngine.swift"; sourceTree = "<group>"; };
+		01E772891810B0F4D18E9172 /* SpeechService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Audio/SpeechService.swift"; sourceTree = "<group>"; };
+		C077E87A947D5DDDBDDC9A72 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Views/RootView.swift"; sourceTree = "<group>"; };
+		95A19809379ACCFB8060C4A1 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Views/OnboardingView.swift"; sourceTree = "<group>"; };
+		94C04AA2AEE0C099D8C5E799 /* ParentGateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Views/ParentGateView.swift"; sourceTree = "<group>"; };
+		B517F1B6F7B9B2C604052086 /* ProfilePickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Views/ProfilePickerView.swift"; sourceTree = "<group>"; };
+		88A794DFE85E736B624729D4 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Views/HomeView.swift"; sourceTree = "<group>"; };
+		CBDE713E9FB611739E168103 /* TraceExerciseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Views/TraceExerciseView.swift"; sourceTree = "<group>"; };
+		25EC507BEE1604CCEDF112C7 /* LetterCanvasView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Views/LetterCanvasView.swift"; sourceTree = "<group>"; };
+		62749EFED88981DFA9E760E3 /* CompanionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Views/CompanionView.swift"; sourceTree = "<group>"; };
+		0EE4CD58936CC5C42510ACC6 /* StickerAlbumView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Views/StickerAlbumView.swift"; sourceTree = "<group>"; };
+		ABE597B046599B4546D34412 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Views/SettingsView.swift"; sourceTree = "<group>"; };
+		23CA56DCA0034AF67A253BAC /* Letters.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "Data/Letters.json"; sourceTree = "<group>"; };
+		CFDBAC21689581B04CB7ABB5 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		CF5BDB0BEAFE176F9629192A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		ADCF10F76EBF2A74473E9DC4 = {
+			isa = PBXGroup;
+			children = (
+				EECC2677203B44DDDA751DB0 /* MeesterSchrift */,
+				5151B46607EBC8890D8DFCC2 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		EECC2677203B44DDDA751DB0 /* MeesterSchrift */ = {
+			isa = PBXGroup;
+			children = (
+				B0B0828124529A2D22D099E3 /* MeesterSchriftApp.swift */,
+				ED7F1872795A76ECE75EECCB /* AppStore.swift */,
+				D3C8DC84EBABABE2969BCB72 /* StrokeData.swift */,
+				BA61565A9EF3681BA1612A1C /* Words.swift */,
+				759908BCE133BC804DDA3FB1 /* TracingEngine.swift */,
+				01E772891810B0F4D18E9172 /* SpeechService.swift */,
+				C077E87A947D5DDDBDDC9A72 /* RootView.swift */,
+				95A19809379ACCFB8060C4A1 /* OnboardingView.swift */,
+				94C04AA2AEE0C099D8C5E799 /* ParentGateView.swift */,
+				B517F1B6F7B9B2C604052086 /* ProfilePickerView.swift */,
+				88A794DFE85E736B624729D4 /* HomeView.swift */,
+				CBDE713E9FB611739E168103 /* TraceExerciseView.swift */,
+				25EC507BEE1604CCEDF112C7 /* LetterCanvasView.swift */,
+				62749EFED88981DFA9E760E3 /* CompanionView.swift */,
+				0EE4CD58936CC5C42510ACC6 /* StickerAlbumView.swift */,
+				ABE597B046599B4546D34412 /* SettingsView.swift */,
+				23CA56DCA0034AF67A253BAC /* Letters.json */,
+				CFDBAC21689581B04CB7ABB5 /* Assets.xcassets */,
+			);
+			path = MeesterSchrift;
+			sourceTree = "<group>";
+		};
+		5151B46607EBC8890D8DFCC2 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				121213C2942963C94B252ABE /* MeesterSchrift.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		F50B9C98649E39991A5F02F0 /* MeesterSchrift */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7ADE71700E9404B10E13B577 /* Build configuration list for PBXNativeTarget "MeesterSchrift" */;
+			buildPhases = (
+				1CDF2F71A52B082132B04DFF /* Sources */,
+				C02F1309AF4906C92F1EAD44 /* Resources */,
+				CF5BDB0BEAFE176F9629192A /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MeesterSchrift;
+			productName = MeesterSchrift;
+			productReference = 121213C2942963C94B252ABE /* MeesterSchrift.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		98F54143AB4E86B28C3AFEE0 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 2600;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					F50B9C98649E39991A5F02F0 = {
+						CreatedOnToolsVersion = 26.0;
+					};
+				};
+			};
+			buildConfigurationList = 12D04D787E90C9B967248BFD /* Build configuration list for PBXProject */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			mainGroup = ADCF10F76EBF2A74473E9DC4;
+			productRefGroup = 5151B46607EBC8890D8DFCC2 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				F50B9C98649E39991A5F02F0 /* MeesterSchrift */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C02F1309AF4906C92F1EAD44 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				59C6C31A56D35B51526698A3 /* Letters.json in Resources */,
+				BCDEA934D2501353B4C4CE9F /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1CDF2F71A52B082132B04DFF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8192F32B2676D2C38C97534F /* MeesterSchriftApp.swift in Sources */,
+				7AA2755188057BC5FA1ACFA8 /* AppStore.swift in Sources */,
+				74A48B1BCE805CE7278FAE21 /* StrokeData.swift in Sources */,
+				0B4498D6672C857ED85E0C74 /* Words.swift in Sources */,
+				4CB6B02F4A8FFE3840AEECC5 /* TracingEngine.swift in Sources */,
+				43E46DC340CD9542546626E7 /* SpeechService.swift in Sources */,
+				F837561A2B70E407E1EB07DB /* RootView.swift in Sources */,
+				5284785E8E36B7D4F5F70933 /* OnboardingView.swift in Sources */,
+				87FBD8310D2EEF7C2A268661 /* ParentGateView.swift in Sources */,
+				D8E3B8DD4AAA80300B8F234B /* ProfilePickerView.swift in Sources */,
+				BF4257C8970AE8F175ACD683 /* HomeView.swift in Sources */,
+				A79104FA6592F2A64DC5032E /* TraceExerciseView.swift in Sources */,
+				08DFAD5CCB7EDFA70228D636 /* LetterCanvasView.swift in Sources */,
+				75B5EFBEDB75555261378815 /* CompanionView.swift in Sources */,
+				27646B10EA7A72970A217AAC /* StickerAlbumView.swift in Sources */,
+				6DCC02941A5BC2738A46D90B /* SettingsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		877A6BA951A2EA0025A2ABE8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = -Onone;
+			};
+			name = Debug;
+		};
+		959134B361DD7E21ADEA3164 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = -O;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		1E0DDAF384B911BF23BC77ED /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = MeesterSchrift/Info.plist;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mmeister.MeesterSchrift;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 2;
+				SWIFT_OPTIMIZATION_LEVEL = -Onone;
+				ENABLE_TESTABILITY = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGNING_ALLOWED = NO;
+			};
+			name = Debug;
+		};
+		A1EFC270D4D6011185E1BD4D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = MeesterSchrift/Info.plist;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mmeister.MeesterSchrift;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 2;
+				SWIFT_OPTIMIZATION_LEVEL = -O;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		12D04D787E90C9B967248BFD /* Build configuration list for PBXProject */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				877A6BA951A2EA0025A2ABE8 /* Debug */,
+				959134B361DD7E21ADEA3164 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7ADE71700E9404B10E13B577 /* Build configuration list for PBXNativeTarget "MeesterSchrift" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1E0DDAF384B911BF23BC77ED /* Debug */,
+				A1EFC270D4D6011185E1BD4D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 98F54143AB4E86B28C3AFEE0 /* Project object */;
+}

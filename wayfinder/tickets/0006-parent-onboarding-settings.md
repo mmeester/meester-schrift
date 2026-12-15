@@ -1,6 +1,6 @@
 ---
 type: grilling
-status: open
+status: closed
 blocked-by:
 ---
 
@@ -12,4 +12,4 @@ What exactly happens in the first-run parent onboarding and in settings? Decide:
 
 ## Resolution
 
-(pending)
+First run: welcome → **parent gate** (press-and-hold 3s ring, then random math a+b with a,b ∈ 2...9, 3 attempts) → create profile (name, age 2–8 stepper, avatar emoji) → profile picker. Later: big profile tiles; "+" tile and the settings gear are both gated. Settings: per-profile age stepper, sound on/off, reset progress, delete profile, add profile. Persistence: one JSON file in Documents (`meester-schrift-state.json`).

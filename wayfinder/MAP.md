@@ -26,8 +26,19 @@ A working SwiftUI iPad app installed on the family iPad (free personal provision
 
 <!-- one line per closed ticket, then zoom the link for detail -->
 
-- [0008 — Dutch audio: letter sounds, praise, and voice quality](tickets/0008-dutch-audio.md): recorded Dutch audio for praise/klanken (TTS nl-NL as fallback via `AVSpeechSynthesisIPANotationAttribute`); the 4-year-old hears **klanken per letter**, not letter names (SLO kerndoel 4); parent-recorded praise as stretch goal. Findings: [findings/0008-dutch-audio.md](findings/0008-dutch-audio.md).
 - [0001 — Uppercase print stroke paths for A–Z (incl. Dutch letters)](tickets/0001-uppercase-stroke-paths.md): **hand-authored stroke data** (Hanzi-Writer-style JSON/SVG per letter: path, median, order, start, direction) tuned to Dutch blokschrift; font extraction only for display font. Findings: [findings/0001-uppercase-stroke-paths.md](findings/0001-uppercase-stroke-paths.md).
+- [0002 — Tracing engine prototype](tickets/0002-tracing-engine-prototype.md): in-app engine (`Tracing/TracingEngine.swift`), per-sample tolerance marking; age 2–3 lenient scribble, 4–5 tol 0.13/cov 0.70, 6–8 tol 0.09/cov 0.85. Verified in simulator (`findings/sim-gate.png`) + standalone harness.
+- [0003 — Difficulty ladder](tickets/0003-difficulty-ladder.md): 2–3 scribble/lenient, 4–5 guided tracing (tol 0.13), 6–8 same types stricter (tol 0.09); ~5 min sessions from age 4.
+- [0004 — Reward economy](tickets/0004-reward-economy.md): klank per letter, +1 sticker per completed word, praise + 🐻 companion celebration; sticker album screen.
+- [0005 — Look & feel prototype](tickets/0005-look-and-feel-prototype.md): bright/round/flat, big targets, emoji-first; verified in simulator. Kids' reaction session pending.
+- [0006 — Parent onboarding + settings](tickets/0006-parent-onboarding-settings.md): hold-3s + math gate; profiles (name/age/avatar) in a JSON file; gated settings (age, sound, reset, add/delete profile).
+- [0007 — Starter word set](tickets/0007-starter-word-set.md): MAMA, PAPA, BAL, KAT, VIS, HOND, BOEK, HUIS.
+- [0008 — Dutch audio: letter sounds, praise, and voice quality](tickets/0008-dutch-audio.md): recorded Dutch audio for praise/klanken (TTS nl-NL as fallback via `AVSpeechSynthesisIPANotationAttribute`); the 4-year-old hears **klanken per letter**, not letter names (SLO kerndoel 4); parent-recorded praise as stretch goal. Findings: [findings/0008-dutch-audio.md](findings/0008-dutch-audio.md).
+
+## Build status
+
+- v1 app exists and runs: `app/MeesterSchrift.xcodeproj` (SwiftUI, iPad-only, no dependencies, signing-free Debug builds). Build/run instructions in `app/README.md`.
+- Verified: `xcodebuild -target MeesterSchrift -sdk iphonesimulator` builds; installs and launches in the iPad simulator (screenshot: `findings/sim-gate.png`); tracing engine covered by a standalone Swift test harness.
 
 ## Not yet specified
 

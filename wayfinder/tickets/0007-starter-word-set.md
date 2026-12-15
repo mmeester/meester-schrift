@@ -1,6 +1,6 @@
 ---
 type: grilling
-status: open
+status: closed
 blocked-by:
 ---
 
@@ -12,4 +12,4 @@ Which 6–10 Dutch words make the starter set alongside the kids' names? Criteri
 
 ## Resolution
 
-(pending)
+Starter set (all 2–4 letters, klankzuiver, uppercase-print friendly): **MAMA, PAPA, BAL, KAT, VIS, HOND, BOEK, HUIS**. All letters exist in the hand-authored A–Z stroke data. Icons: emoji-first v1 (no per-word art yet); the words are data (`Words.starter`), so swapping/adding is a one-line change.

@@ -1,6 +1,6 @@
 ---
 type: grilling
-status: open
+status: closed
 blocked-by: 0003
 ---
 
@@ -12,4 +12,4 @@ How do stickers/stars and the character companion combine into one loop? Decide:
 
 ## Resolution
 
-(pending)
+One loop: complete a letter → hear its klank; complete a word → **+1 sticker**, praise phrase (Dutch TTS), and the companion 🐻 bounces and says "Ik ben trots op je!". Stickers live in the sticker album screen (`StickerAlbumView`), which also lists learned words. Scaling: age 2–3 gets praise per letter (lenient mode makes every letter succeed → flooded with rewards); age 4+ earns per word. Sticker pool: ⭐🐶🌈🍎🚗🐝🌸🦋⚽🎈.
