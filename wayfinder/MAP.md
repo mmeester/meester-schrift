@@ -17,6 +17,7 @@ A working SwiftUI iPad app installed on the family iPad (free personal provision
 - Parent gate: press-and-hold 3s + simple math question.
 - All UI and audio content in Dutch; app grows with the child from age 2 to 8 (framework), content tuned for 2–6.
 - App name: **MeesterSchrift** (family lastname + schrift/notebook for practicing writing).
+- Repo: `git@github.com:mmeester/meester-schrift.git` (local clone at `~/Sites/meester-schrift`, branch `main`).
 - Skills every session should consult: `grilling` and `domain-modeling` for grilling tickets, `prototype` for prototype tickets, `research` for research tickets.
 - Kids' names: **pending** — Maurits will share the spellings; record them here when they arrive (needed for letter-coverage decisions).
 - Blocked-by references ticket numbers, e.g. `blocked-by: 0003`.
