@@ -39,11 +39,11 @@ final class SpeechService {
         guard enabled else { return }
         let up = Character(String(char).uppercased())
         if up == "Ĳ" {
-            speakIPA("ɛi")
+            speakIPA("ɛi", text: "ij")
             return
         }
         if let ipa = klanken[up] {
-            speakIPA(ipa)
+            speakIPA(ipa, text: String(up).lowercased())
         } else {
             speak(String(up).lowercased())
         }
@@ -53,11 +53,16 @@ final class SpeechService {
         speak(praisePhrases.randomElement() ?? "Goed gedaan!")
     }
 
-    private func speakIPA(_ ipa: String) {
-        let u = AVSpeechUtterance(string: "[[\(ipa)]]")
+    private func speakIPA(_ ipa: String, text: String) {
+        // NB: setValue(_:forKey: AVSpeechSynthesisIPANotationAttribute) throws
+        // NSUnknownKeyException — the IPA notation must go on the attributed string.
+        let attr = NSAttributedString(
+            string: text,
+            attributes: [NSAttributedString.Key(AVSpeechSynthesisIPANotationAttribute): ipa]
+        )
+        let u = AVSpeechUtterance(attributedString: attr)
         if let voice = nlVoice() { u.voice = voice }
         u.rate = 0.42
-        u.setValue(ipa, forKey: AVSpeechSynthesisIPANotationAttribute)
         synth.speak(u)
     }
 }
