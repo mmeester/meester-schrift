@@ -67,17 +67,26 @@ struct TraceExerciseView: View {
                 engine = makeEngine()
                 // TEMP debug hook: MS_DEBUG_TRACE=1 auto-traces the current letter
                 if ProcessInfo.processInfo.environment["MS_DEBUG_TRACE"] == "1" {
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-                        guard let e = engine, let g = currentGlyph else { return }
-                        var log = ""
-                        for (si, stroke) in g.points.enumerated() {
-                            for p in resample(stroke, count: 60) { e.addPoint(p) }
-                            e.endStroke()
-                            log += "after stroke \(si): idx=\(e.strokeIndex) prog=\(e.strokeProgress) complete=\(e.isComplete)\n"
+                    // simulate a real 60Hz finger drag through the current letter's strokes
+                    var queue: [CGPoint] = []
+                    var qi = 0
+                    var lastLetter = -1
+                    func tick() {
+                        guard let e = engine else { return }
+                        if letterIndex != lastLetter {
+                            lastLetter = letterIndex
+                            queue = (currentGlyph?.points ?? []).flatMap { resample($0, count: 120) }
+                            qi = 0
                         }
-                        let url = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("msdebug.log")
-                        try? log.write(to: url, atomically: true, encoding: .utf8)
+                        if qi < queue.count {
+                            let end = min(qi + 5, queue.count)
+                            for p in queue[qi..<end] { e.addPoint(p) }
+                            qi = end
+                            e.endStroke()
+                        }
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.016) { tick() }
                     }
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { tick() }
                 }
             }
         }

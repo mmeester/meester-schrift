@@ -69,11 +69,15 @@ final class TracingEngine: ObservableObject {
     @Published var strokeIndex = 0
     @Published var strokeProgress: CGFloat = 0
     @Published var isComplete = false
-    @Published var userPoints: [CGPoint] = []
+    /// Incremented (throttled) to tell the view to redraw; the points themselves
+    /// are a plain var so a fast finger doesn't republish hundreds of times/sec.
+    @Published var drawTick = 0
+    var userPoints: [CGPoint] = []
 
-    /// Called once when the letter is fully traced (more reliable than onChange,
-    /// which doesn't fire for @Published changes on a reference held in @State).
+    /// Called once when the letter is fully traced. Dispatched async so it never
+    /// runs inside a SwiftUI gesture callback (which can freeze the UI).
     var onComplete: (() -> Void)?
+    private var didComplete = false
 
     private let strokes: [SampledStroke]
     private var covered: [Bool]
@@ -95,6 +99,8 @@ final class TracingEngine: ObservableObject {
         if let last = lastPoint { dragLength += p.distance(to: last) }
         lastPoint = p
         userPoints.append(p)
+        // throttle republishing: every 4th point is enough for a smooth line
+        if userPoints.count % 4 == 0 { drawTick += 1 }
 
         if lenient {
             // Age 2-3: a wild but non-trivial scribble passes the letter.
@@ -116,22 +122,25 @@ final class TracingEngine: ObservableObject {
                 coveredCount += 1
             }
         }
-        // Reaching the final stretch of the stroke (within tolerance) finishes it,
-        // so kids don't get stuck at ~90% when their finger stops just short of the end.
-        if idx >= Int(Double(covered.count) * 0.85) {
+        strokeProgress = CGFloat(coveredCount) / CGFloat(max(covered.count, 1))
+        // Reaching the final stretch of the stroke (within tolerance) finishes it.
+        // This is the ONLY way a stroke advances in non-lenient mode — a coverage
+        // percentage alone would move on before the letter is visually finished,
+        // while a too-strict end check left kids stuck at ~90%.
+        let endThreshold = Int(Double(covered.count) * 0.85)
+        if idx >= endThreshold || strokeProgress >= 0.99 {
             for i in 0..<covered.count where !covered[i] {
                 covered[i] = true
                 coveredCount += 1
             }
-        }
-        strokeProgress = CGFloat(coveredCount) / CGFloat(max(covered.count, 1))
-        if strokeProgress >= coverageNeeded {
+            strokeProgress = 1
             advance()
         }
     }
 
     func endStroke() {
         lastPoint = nil
+        drawTick += 1
     }
 
     private func advance() {
@@ -143,7 +152,11 @@ final class TracingEngine: ObservableObject {
         } else {
             isComplete = true
             strokeProgress = 1
-            onComplete?()
+            if !didComplete {
+                didComplete = true
+                let cb = onComplete
+                DispatchQueue.main.async { cb?() }
+            }
         }
     }
 }
