@@ -71,6 +71,10 @@ final class TracingEngine: ObservableObject {
     @Published var isComplete = false
     @Published var userPoints: [CGPoint] = []
 
+    /// Called once when the letter is fully traced (more reliable than onChange,
+    /// which doesn't fire for @Published changes on a reference held in @State).
+    var onComplete: (() -> Void)?
+
     private let strokes: [SampledStroke]
     private var covered: [Bool]
     private var coveredCount = 0
@@ -104,11 +108,18 @@ final class TracingEngine: ObservableObject {
         let s = strokes[strokeIndex]
         let dist = s.distance(to: p)
         guard dist <= tolerance else { return }
+        let (_, idx) = s.nearest(to: p)
         // Mark only the samples actually within tolerance of this finger point.
-        // (Prefix-marking up to the nearest sample let a scribble near the stroke's
-        // end complete the whole stroke.)
         for (i, q) in s.points.enumerated() where !covered[i] {
             if p.distance(to: q) <= tolerance {
+                covered[i] = true
+                coveredCount += 1
+            }
+        }
+        // Reaching the final stretch of the stroke (within tolerance) finishes it,
+        // so kids don't get stuck at ~90% when their finger stops just short of the end.
+        if idx >= Int(Double(covered.count) * 0.85) {
+            for i in 0..<covered.count where !covered[i] {
                 covered[i] = true
                 coveredCount += 1
             }
@@ -132,6 +143,7 @@ final class TracingEngine: ObservableObject {
         } else {
             isComplete = true
             strokeProgress = 1
+            onComplete?()
         }
     }
 }

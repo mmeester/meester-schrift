@@ -63,20 +63,20 @@ struct TraceExerciseView: View {
                     Button("Terug") { dismiss() }
                 }
             }
-            .onAppear { engine = makeEngine() }
-            .onChange(of: engine?.isComplete) { _, complete in
-                guard complete == true, let g = currentGlyph else { return }
-                SpeechService.shared.klank(for: Character(g.char))
-                store.markWordCompleted(word, letter: g.char, to: profile.id)
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) {
-                    if letterIndex < glyphs.count - 1 {
-                        letterIndex += 1
-                        engine = makeEngine()
-                    } else {
-                        // whole word done: sticker + praise + celebration
-                        store.addSticker(to: profile.id)
-                        SpeechService.shared.praise()
-                        celebrated = true
+            .onAppear {
+                engine = makeEngine()
+                // TEMP debug hook: MS_DEBUG_TRACE=1 auto-traces the current letter
+                if ProcessInfo.processInfo.environment["MS_DEBUG_TRACE"] == "1" {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                        guard let e = engine, let g = currentGlyph else { return }
+                        var log = ""
+                        for (si, stroke) in g.points.enumerated() {
+                            for p in resample(stroke, count: 60) { e.addPoint(p) }
+                            e.endStroke()
+                            log += "after stroke \(si): idx=\(e.strokeIndex) prog=\(e.strokeProgress) complete=\(e.isComplete)\n"
+                        }
+                        let url = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("msdebug.log")
+                        try? log.write(to: url, atomically: true, encoding: .utf8)
                     }
                 }
             }
@@ -92,11 +92,30 @@ struct TraceExerciseView: View {
         guard let g = currentGlyph else {
             return TracingEngine(glyph: LetterGlyph(char: "?", strokes: []), tolerance: 0.2, coverageNeeded: 0.5, lenient: true)
         }
-        return TracingEngine(
+        let e = TracingEngine(
             glyph: g,
             tolerance: store.tolerance(for: profile.age),
             coverageNeeded: store.coverageNeeded(for: profile.age),
             lenient: store.isLenient(age: profile.age)
         )
+        e.onComplete = { [self] in handleLetterComplete() }
+        return e
+    }
+
+    private func handleLetterComplete() {
+        guard let g = currentGlyph else { return }
+        SpeechService.shared.klank(for: Character(g.char))
+        store.markWordCompleted(word, letter: g.char, to: profile.id)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) {
+            if letterIndex < glyphs.count - 1 {
+                letterIndex += 1
+                engine = makeEngine()
+            } else {
+                // whole word done: sticker + praise + celebration
+                store.addSticker(to: profile.id)
+                SpeechService.shared.praise()
+                celebrated = true
+            }
+        }
     }
 }

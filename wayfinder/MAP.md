@@ -39,6 +39,7 @@ A working SwiftUI iPad app installed on the family iPad (free personal provision
 
 - v1 app exists and runs: `app/MeesterSchrift.xcodeproj` (SwiftUI, iPad-only, no dependencies, signing-free Debug builds). Build/run instructions in `app/README.md`.
 - Verified: `xcodebuild -target MeesterSchrift -sdk iphonesimulator` builds; installs and launches in the iPad simulator (screenshot: `findings/sim-gate.png`); tracing engine covered by a standalone Swift test harness.
+- Fixes after first simulator run: IPA klank crash (use attributed-string IPA, not KVC setValue); letter completion now fires via `TracingEngine.onComplete` (onChange on a @State-held ObservableObject never fired); stroke completes when the finger reaches its final stretch within tolerance.
 
 ## Not yet specified
 

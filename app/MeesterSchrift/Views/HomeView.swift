@@ -81,6 +81,12 @@ struct HomeView: View {
                 }
                 .padding()
             }
+            .onAppear {
+                // TEMP debug hook: MS_DEBUG_WORD=BAL opens that word's exercise directly
+                if let w = ProcessInfo.processInfo.environment["MS_DEBUG_WORD"] {
+                    wordToTrace = w
+                }
+            }
             .sheet(isPresented: $showNameExercise) {
                 TraceExerciseView(word: profile.name.uppercased())
             }
